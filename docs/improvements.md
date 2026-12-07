@@ -43,3 +43,11 @@ Noted while working on the code. Found by reading unless stated otherwise; none 
 - Link targets are first matched loosely against headings and labels; only `http:` is excluded, so an `https:` link could jump inside the document instead of opening.
 - The new link confirmation text is not translatable (`Language_d.csv`).
 - Loading a `.mom` file has no automated test, so the parser fix is verified by build only.
+- Links without a scheme (`www.example.com`) and links to a label that no longer exists now show the "may run a program" prompt; the wording could distinguish them.
+- Saving now needs to replace the file, so a sync or antivirus tool holding it open can make a save fail (with a message; the old file is kept).
+
+## Noted during the split
+
+- `ExpressionCompute.cpp` (12,000 lines) and `ExpressionKeyboard.cpp` (8,000) are still large.
+- The new files still share globals through `ExpressionInternal.h` and `Mathomir.h`; making the calculator its own class is the next real step.
+- The `.vcproj` change and the `PROFILE_ON` code path have not been built.

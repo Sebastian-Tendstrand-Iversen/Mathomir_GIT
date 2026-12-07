@@ -219,6 +219,22 @@
 				>
 			</File>
 			<File
+				RelativePath=".\ExpressionCompute.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\ExpressionFile.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\ExpressionKeyboard.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\ExpressionLayout.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\Expression.cpp"
 				>
 			</File>
@@ -290,6 +306,10 @@
 			</File>
 			<File
 				RelativePath=".\Element.h"
+				>
+			</File>
+			<File
+				RelativePath=".\ExpressionInternal.h"
 				>
 			</File>
 			<File
