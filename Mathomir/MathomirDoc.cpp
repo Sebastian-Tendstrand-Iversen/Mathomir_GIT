@@ -29,6 +29,7 @@ OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "drawing.h"
 #include "diffiehellman.h"
 #include "passworddlg.h"
+#include "FileSafety.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -88,8 +89,7 @@ void CMathomirDoc::Dump(CDumpContext& dc) const
 BOOL CMathomirDoc::OnSaveDocument(LPCTSTR lpszPathName)
 {
 	//called by CMathomirDoc whenever needs to save document
-	SaveMOMFile((char*)lpszPathName,TheFileType);
-	return 1;
+	return SaveMOMFile((char*)lpszPathName,TheFileType);
 }
 
 #pragma optimize("s",on)
@@ -103,7 +103,12 @@ BOOL CMathomirDoc::SaveModified()
 	CopyTranslatedString(str,"Save changes?",5020,119);
 	int ret=AfxMessageBox(str,MB_YESNOCANCEL | MB_ICONQUESTION,NULL);
 	if (ret==IDCANCEL) return 0; //should not be clossed
-	if (ret==IDYES) OnFileSave(); //save the document
+	if (ret==IDYES)
+	{
+		//view-only files cannot be saved under the same name
+		if (TheFileType=='v') OnFileSaveAs(); else OnFileSave();
+		return !IsModified(); //if saving was canceled or failed, do not close
+	}
 	return 1;
 }
 
@@ -209,8 +214,7 @@ void CMathomirDoc::OnFileSaveAs()
 		if (fd.m_pOFN->nFilterIndex==4) type='e';
 		if (fd.m_pOFN->nFilterIndex==5) type='v';
 		if ((fd.m_pOFN->nFilterIndex==1) && (TheFileType=='r')) type='r';
-		SaveMOMFile((char*)fd.m_pOFN->lpstrFile,type);
-		if (fd.m_pOFN->nFilterIndex!=4)
+		if (SaveMOMFile((char*)fd.m_pOFN->lpstrFile,type) && (fd.m_pOFN->nFilterIndex!=4))
 		{
 			SetPathName(fd.m_pOFN->lpstrFile,1);
 			SetTitle(fd.m_pOFN->lpstrFile);
@@ -739,12 +743,8 @@ int CMathomirDoc::SaveMOMFile(char * filename,char filetype)
 		len=ScrambleMOMFile(&file_buffer,len,filetype);
 		if (len==0) {free(file_buffer); return 0;}
 		//save to file
-		FILE *fil;
-		fil=fopen(filename,"w+b");
-		if (fil)
+		if (WriteFileSafely(filename,file_buffer,len))
 		{
-			fwrite(file_buffer,len,1,fil);
-			fclose(fil);
 			if (strcmp(filename,"autosave.mom")!=0) SetModifiedFlag(0);
 			AutosavePoints=AutosaveTime=0;
 		}
@@ -753,6 +753,8 @@ int CMathomirDoc::SaveMOMFile(char * filename,char filetype)
 			char str[80];
 			CopyTranslatedString(str,"Cannot create file!",5031,79);
 			AfxMessageBox(str,MB_OK|MB_ICONWARNING,NULL);
+			free(file_buffer);
+			return 0;
 		}
 	}
 	else
