@@ -1,0 +1,37 @@
+name: build
+
+on:
+  push:
+    branches: [init]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: write # needed to create releases from tags
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        shell: cmd
+        run: call build.bat
+      - name: Test
+        shell: cmd
+        run: call tests\run.bat
+      - name: Collect files
+        run: |
+          New-Item -ItemType Directory dist | Out-Null
+          Copy-Item build\Mathomir.exe, build\Example.mom, build\FirstRun_.mom, Mathomir\MIT_License.txt dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Mathomir
+          path: dist
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          Compress-Archive dist\* "Mathomir-$env:GITHUB_REF_NAME.zip"
+          gh release create $env:GITHUB_REF_NAME "Mathomir-$env:GITHUB_REF_NAME.zip" --repo $env:GITHUB_REPOSITORY --generate-notes
