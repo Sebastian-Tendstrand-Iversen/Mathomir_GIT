@@ -37,3 +37,9 @@ Noted while working on the code. Found by reading unless stated otherwise; none 
 - User documentation is partly in binary `.doc` files.
 - No contributor guide.
 - The old `.vcproj` and `build.bat` both list build settings; one should be the source of truth.
+
+## Noted during the safety fixes
+
+- Link targets are first matched loosely against headings and labels; only `http:` is excluded, so an `https:` link could jump inside the document instead of opening.
+- The new link confirmation text is not translatable (`Language_d.csv`).
+- Loading a `.mom` file has no automated test, so the parser fix is verified by build only.

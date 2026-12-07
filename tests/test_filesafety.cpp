@@ -35,6 +35,17 @@ int main()
 	CHECK(GetFileAttributesA("safesave.mom.tmp")==INVALID_FILE_ATTRIBUTES);
 
 	DeleteFileA(path);
+
+	CHECK(IsWebLink("https://a.no"));
+	CHECK(IsWebLink("HTTP://a.no"));
+	CHECK(IsWebLink("mailto:a@b.no"));
+	CHECK(!IsWebLink("calc.exe"));
+	CHECK(!IsWebLink("C:\\x.bat"));
+	CHECK(!IsWebLink("\\\\host\\share\\x.exe"));
+	CHECK(!IsWebLink("file:///C:/x.exe"));
+	CHECK(!IsWebLink(" https://a.no"));
+	CHECK(!IsWebLink(""));
+
 	printf(failures?"%d checks failed\n":"all checks passed\n",failures);
 	return failures?1:0;
 }

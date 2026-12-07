@@ -17,3 +17,11 @@ inline bool WriteFileSafely(const char* path, const void* data, size_t len)
 	if (!ok) remove(tmp.c_str());
 	return ok;
 }
+
+//links of these kinds may be opened without asking; anything else could run a program
+inline bool IsWebLink(const char* target)
+{
+	return (_strnicmp(target,"http://",7)==0) ||
+		(_strnicmp(target,"https://",8)==0) ||
+		(_strnicmp(target,"mailto:",7)==0);
+}

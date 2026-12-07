@@ -29,6 +29,7 @@ OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "drawing.h"
 #include "MathomirDoc.h"
 #include "MathomirView.h"
+#include "FileSafety.h"
 
 extern CMathomirView *pMainView;
 extern CExpression *ClipboardExpression;
@@ -2048,7 +2049,11 @@ int ExecuteLink(char *command)
 	}
 	else
 	{
-		ShellExecute(NULL,NULL,(LPCSTR)command,NULL,NULL,SW_SHOWNORMAL);
+		//the target comes from the document, which may have been written by someone else
+		CString question;
+		question.Format("This link may run a program or open a file:\r\n\r\n%s\r\n\r\nOpen it?",command);
+		if (IsWebLink(command) || (AfxMessageBox(question,MB_YESNO|MB_DEFBUTTON2|MB_ICONWARNING)==IDYES))
+			ShellExecute(NULL,NULL,(LPCSTR)command,NULL,NULL,SW_SHOWNORMAL);
 	}
 
 	return 0;
