@@ -745,7 +745,7 @@ int CMathomirDoc::SaveMOMFile(char * filename,char filetype)
 		//save to file
 		if (WriteFileSafely(filename,file_buffer,len))
 		{
-			if (strcmp(filename,"autosave.mom")!=0) SetModifiedFlag(0);
+			if (_stricmp(filename,"autosave.mom")!=0) SetModifiedFlag(0);
 			AutosavePoints=AutosaveTime=0;
 		}
 		else
