@@ -11917,7 +11917,7 @@ char * CExpression::XML_input(char * file)
 		if (strncmp(file,"col_sep",7)==0) 
 		{
 			char buff[24];
-			char attrib[24];
+			char attrib[48];
 			file+=7;
 			mf->XML_read_attribute(attrib,buff,file,20);
 			InsertEmptyElement(m_NumElements,11,0);
@@ -11933,7 +11933,7 @@ char * CExpression::XML_input(char * file)
 		if (strncmp(file,"row_sep",7)==0) 
 		{
 			char buff[24];
-			char attrib[24];
+			char attrib[48];
 			file+=7;
 			mf->XML_read_attribute(attrib,buff,file,20);
 			if (old_version_text_decode)
