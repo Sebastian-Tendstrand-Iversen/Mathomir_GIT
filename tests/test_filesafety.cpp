@@ -34,6 +34,12 @@ int main()
 	CHECK(Contains(path,"second"));
 	CHECK(GetFileAttributesA("safesave.mom.tmp")==INVALID_FILE_ATTRIBUTES);
 
+	//a read-only file is not overwritten
+	SetFileAttributesA(path,FILE_ATTRIBUTE_READONLY);
+	CHECK(!WriteFileSafely(path,"third",5));
+	CHECK(Contains(path,"second"));
+	SetFileAttributesA(path,FILE_ATTRIBUTE_NORMAL);
+
 	DeleteFileA(path);
 
 	CHECK(IsWebLink("https://a.no"));

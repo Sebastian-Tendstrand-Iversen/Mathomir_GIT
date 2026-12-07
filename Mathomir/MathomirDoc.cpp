@@ -256,7 +256,7 @@ int CMathomirDoc::OpenMOMFile(char * filename)
 	if (filename!=NULL)
 	{
 		//reading from file
-		fil=fopen(filename,"r+b");
+		fil=fopen(filename,"rb");
 		if (fil==NULL) 
 		{
 			char str[280];

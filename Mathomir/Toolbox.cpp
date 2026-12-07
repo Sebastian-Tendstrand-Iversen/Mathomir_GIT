@@ -5496,7 +5496,7 @@ int CToolbox::LoadSettings(char * filename)
 		{
 			strcat(filename,"Language.csv");
 			FILE *fil;
-			fil=fopen(filename,"r+b");
+			fil=fopen(filename,"rb");
 			if (fil)
 			{
 				char line[255];
@@ -5569,7 +5569,7 @@ int CToolbox::LoadSettings(char * filename)
 	}
 
 	FILE *fil;
-	fil=fopen(filename,"r+b");
+	fil=fopen(filename,"rb");
 	if (fil)
 	{
 		short dummy[16*9];

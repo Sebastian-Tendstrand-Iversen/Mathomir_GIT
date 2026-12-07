@@ -4,9 +4,8 @@ Noted while working on the code. Found by reading unless stated otherwise; none 
 
 ## Data safety
 
-- Saving catches and ignores errors per object (`SaveMOMFile`), so a failing object is silently left out of a "successful" save.
-- Saving also silently skips objects whose Y position is outside -10000 to 2000000.
-- Opening uses `fopen(..., "r+b")`, which needs write access, so read-only files probably cannot be opened.
+- `SaveMOMFile` wraps each object in `catch(...)` that ignores the error. No way to trigger it was found: the code has no `throw`, and crashes are not caught there.
+- Saving skips objects whose Y position is outside -10000 to 2000000. This looks like a sanity limit that normal use does not reach.
 - `OpenMOMFile` does not check how much `fread` returned.
 - Saving replaces the file, so custom permissions or attributes on the old file are not kept (`ReplaceFile` would keep them).
 
@@ -27,6 +26,9 @@ Noted while working on the code. Found by reading unless stated otherwise; none 
 - The installer needs administrator rights; a portable zip would not.
 
 ## Contributors
+
+- No smoke test launches the program: a crash when opening a file from the command line (or by double-click) went unnoticed.
+- `Mathomir.cpp` is UTF-16, unlike the other sources, so many tools cannot search or diff it.
 
 - No automatic build or release on GitHub.
 - Tests cover only `FileSafety.h`; a test that opens and re-saves `.mom` files would protect the most.
